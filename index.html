@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#18382b">
+  <title>G0502: Bonsai Bellows</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandButton" type="button" aria-label="Return to main menu">
+        <span class="brand-mark">BB</span>
+        <span><strong>Bonsai Bellows</strong><small>G0502</small></span>
+      </button>
+      <button class="icon-button" id="soundButton" type="button" aria-label="Mute sound">♪</button>
+    </header>
+
+    <section class="screen active" id="menuScreen">
+      <div class="menu-card glass-card">
+        <div class="bonsai-art" aria-hidden="true"><span class="sun"></span><span class="mountain"></span><span class="trunk"></span><span class="canopy c1"></span><span class="canopy c2"></span><span class="canopy c3"></span><span class="pot"></span></div>
+        <p class="eyebrow">A wind garden puzzle</p>
+        <h1>Bonsai <em>Bellows</em></h1>
+        <p class="tagline">Guide each wandering leaf to the waiting vessel.</p>
+        <button class="primary-button" id="startButton" type="button">Start Game <span>→</span></button>
+        <div class="menu-actions">
+          <button class="secondary-button" id="howButton" type="button">How to Play</button>
+          <button class="secondary-button" id="levelsButton" type="button">Level Select</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="howScreen">
+      <div class="info-card glass-card">
+        <button class="back-button" data-back="menuScreen" type="button">← Back</button>
+        <p class="eyebrow">The gentle art of wind</p>
+        <h2>How to Play</h2>
+        <div class="instruction-grid">
+          <article><span class="step-number">1</span><div><h3>Choose a direction</h3><p>Use the arrow pads or swipe across the garden.</p></div></article>
+          <article><span class="step-number">2</span><div><h3>Steer the leaves</h3><p>Guide each leaf away from rocks and through the branches.</p></div></article>
+          <article><span class="step-number">3</span><div><h3>Fill the vessel</h3><p>Deliver every leaf to the glowing target before moves or time run out.</p></div></article>
+        </div>
+        <button class="primary-button" id="howStartButton" type="button">Begin the Journey</button>
+      </div>
+    </section>
+
+    <section class="screen" id="levelsScreen">
+      <div class="levels-card glass-card">
+        <button class="back-button" data-back="menuScreen" type="button">← Back</button>
+        <p class="eyebrow">Choose a trial</p>
+        <h2>Garden Levels</h2>
+        <div class="level-grid" id="levelGrid"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="gameScreen">
+      <div class="game-layout">
+        <div class="game-hud">
+          <div class="hud-card"><span>Level</span><strong id="levelText">1</strong></div>
+          <div class="hud-card"><span>Moves</span><strong id="movesText">12</strong></div>
+          <div class="hud-card"><span>Leaves</span><strong id="scoreText">0/3</strong></div>
+          <div class="hud-card timer-card"><span>Time</span><strong id="timerText">60</strong></div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" aria-label="Bonsai leaf puzzle playing area"></canvas>
+          <div class="wind-pill" id="windPill"><span class="wind-arrow">➤</span><span id="windText">Calm</span></div>
+          <button class="pause-button" id="pauseButton" type="button" aria-label="Pause game">Ⅱ</button>
+        </div>
+
+        <div class="controls-row">
+          <button class="control-button" data-direction="left" type="button" aria-label="Wind left">←</button>
+          <div class="vertical-controls">
+            <button class="control-button" data-direction="up" type="button" aria-label="Wind up">↑</button>
+            <button class="control-button" data-direction="down" type="button" aria-label="Wind down">↓</button>
+          </div>
+          <button class="control-button" data-direction="right" type="button" aria-label="Wind right">→</button>
+          <button class="secondary-button restart-control" id="restartButton" type="button">↻ Restart</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="completeScreen">
+      <div class="result-card glass-card">
+        <div class="result-seal">✓</div>
+        <p class="eyebrow">Garden restored</p>
+        <h2>Level Complete</h2>
+        <p id="completeMessage">The breeze found its way.</p>
+        <div class="result-stats"><div><span>Score</span><strong id="finalScore">0</strong></div><div><span>Best</span><strong id="bestScore">0</strong></div></div>
+        <button class="primary-button" id="nextLevelButton" type="button">Next Level <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="gameOverScreen">
+      <div class="result-card glass-card">
+        <div class="result-seal danger">!</div>
+        <p class="eyebrow">The leaves drifted away</p>
+        <h2>Try Again</h2>
+        <p>The branches are ready to guide you once more.</p>
+        <button class="primary-button" id="retryButton" type="button">Restart Level</button>
+        <button class="secondary-button full-button" data-back="levelsScreen" type="button">Choose Level</button>
+      </div>
+    </section>
+
+    <section class="screen" id="victoryScreen">
+      <div class="result-card glass-card victory-card">
+        <div class="laurel">✦</div>
+        <p class="eyebrow">Master of the wind</p>
+        <h2>Bonsai Complete</h2>
+        <p>You guided every leaf and brought harmony back to the garden.</p>
+        <div class="result-stats"><div><span>Total Score</span><strong id="totalScore">0</strong></div><div><span>High Score</span><strong id="highScore">0</strong></div></div>
+        <button class="primary-button" id="victoryMenuButton" type="button">Main Menu</button>
+      </div>
+    </section>
+
+    <div class="pause-overlay" id="pauseOverlay" hidden>
+      <div class="pause-card glass-card">
+        <p class="eyebrow">The garden rests</p><h2>Paused</h2>
+        <button class="primary-button" id="resumeButton" type="button">Resume</button>
+        <button class="secondary-button full-button" id="pauseRestartButton" type="button">Restart Level</button>
+        <button class="text-button" data-back="menuScreen" type="button">Main Menu</button>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
