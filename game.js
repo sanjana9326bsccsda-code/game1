@@ -318,6 +318,7 @@ canvas.addEventListener("pointercancel",()=>{state.swipeStart=null});
 
 window.addEventListener("resize",()=>{if(state.screen=== "gameScreen")resizeCanvas()});
 window.addEventListener("keydown",e=>{
+  if(e.repeat)return;
   const map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
   const direction=map[e.key]||map[e.key.toLowerCase()];
   if(direction){e.preventDefault();applyWind(direction)}
