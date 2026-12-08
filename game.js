@@ -273,6 +273,7 @@ function togglePause() {
   if(!state.running)return;
   state.paused=!state.paused;
   document.getElementById("pauseOverlay").hidden=!state.paused;
+  document.getElementById("pauseButton").setAttribute("aria-pressed",String(state.paused));
   if(!document.hidden)document.getElementById(state.paused?"resumeButton":"pauseButton").focus();
   if(!state.paused){state.lastTime=performance.now();requestAnimationFrame(now=>gameLoop(now,state.loopVersion));}
 }
