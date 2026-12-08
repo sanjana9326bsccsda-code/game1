@@ -20,6 +20,7 @@ body {
     #cbd3ba;
 }
 button { font: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .app-shell { min-height: 100dvh; position: relative; overflow: hidden; }
 .app-shell::before, .app-shell::after {
   content: ""; position: fixed; width: 42vw; height: 42vw; border-radius: 50%; filter: blur(2px); opacity: .18; pointer-events: none;
