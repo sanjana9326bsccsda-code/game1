@@ -21,7 +21,7 @@ const LEVELS = [
 ];
 
 const state = {
-  screen: "menuScreen", level: 0, unlocked: Math.max(1, Number(localStorage.getItem("bonsaiUnlocked") || 1)),
+  screen: "menuScreen", level: 0, unlocked: loadUnlockedLevel(),
   running: false, paused: false, moves: 0, time: 0, score: 0, totalScore: 0,
   leaves: [], obstacles: [], target: null, playerWind: {x:0,y:0}, ambientWind: {x:0,y:0},
   lastTime: 0, timerAccumulator: 0, windIndex: 0, windAccumulator: 0, loopVersion: 0, muted: false,
@@ -45,6 +45,11 @@ function tone(freq = 440, duration = .08, type = "sine", volume = .025) {
   o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(volume, state.audio.currentTime);
   g.gain.exponentialRampToValueAtTime(.001, state.audio.currentTime + duration);
   o.connect(g); g.connect(state.audio.destination); o.start(); o.stop(state.audio.currentTime + duration);
+}
+
+function loadUnlockedLevel() {
+  const saved = Number(localStorage.getItem("bonsaiUnlocked"));
+  return Number.isInteger(saved) ? Math.min(5, Math.max(1, saved)) : 1;
 }
 
 function makeLevel(levelIndex) {
