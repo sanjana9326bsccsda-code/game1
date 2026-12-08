@@ -24,7 +24,7 @@ const state = {
   screen: "menuScreen", level: 0, unlocked: loadUnlockedLevel(),
   running: false, paused: false, moves: 0, time: 0, score: 0, totalScore: 0,
   leaves: [], obstacles: [], target: null, playerWind: {x:0,y:0}, ambientWind: {x:0,y:0},
-  lastTime: 0, timerAccumulator: 0, windIndex: 0, windAccumulator: 0, loopVersion: 0, muted: false,
+  lastTime: 0, timerAccumulator: 0, windIndex: 0, windAccumulator: 0, loopVersion: 0, muted: localStorage.getItem("bonsaiMuted") === "true",
   audio: null, swipeStart: null
 };
 
@@ -294,7 +294,18 @@ document.getElementById("nextLevelButton").addEventListener("click",()=>{
   }
 });
 document.getElementById("victoryMenuButton").addEventListener("click",()=>showScreen("menuScreen"));
-document.getElementById("soundButton").addEventListener("click",e=>{state.muted=!state.muted;if(!state.muted)initAudio();e.currentTarget.textContent=state.muted?"♪̸":"♪";e.currentTarget.setAttribute("aria-label",state.muted?"Unmute sound":"Mute sound")});
+function updateSoundButton(button) {
+  button.textContent=state.muted?"♪̸":"♪";
+  button.setAttribute("aria-label",state.muted?"Unmute sound":"Mute sound");
+}
+const soundButton=document.getElementById("soundButton");
+soundButton.addEventListener("click",e=>{
+  state.muted=!state.muted;
+  localStorage.setItem("bonsaiMuted",String(state.muted));
+  if(!state.muted)initAudio();
+  updateSoundButton(e.currentTarget);
+});
+updateSoundButton(soundButton);
 
 // Touch and pointer swipe controls
 canvas.addEventListener("pointerdown",e=>{state.swipeStart={x:e.clientX,y:e.clientY};canvas.setPointerCapture?.(e.pointerId)});
