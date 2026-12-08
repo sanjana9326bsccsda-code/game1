@@ -317,7 +317,12 @@ canvas.addEventListener("pointerup",e=>{
 canvas.addEventListener("pointercancel",()=>{state.swipeStart=null});
 
 window.addEventListener("resize",()=>{if(state.screen=== "gameScreen")resizeCanvas()});
-window.addEventListener("keydown",e=>{const map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};if(map[e.key]){e.preventDefault();applyWind(map[e.key])}if(e.key.toLowerCase()==="p")togglePause()});
+window.addEventListener("keydown",e=>{
+  const map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
+  const direction=map[e.key]||map[e.key.toLowerCase()];
+  if(direction){e.preventDefault();applyWind(direction)}
+  if(e.key.toLowerCase()==="p"||e.key==="Escape")togglePause();
+});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&state.running&&!state.paused)togglePause()});
 
 buildLevels();
