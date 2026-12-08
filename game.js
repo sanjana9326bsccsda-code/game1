@@ -4,18 +4,18 @@ const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
 const LEVELS = [
-  { name: "Gentle Breeze", moves: 16, time: 75, leafCount: 3, wind: null,
+  { name: "Gentle Breeze", moves: 22, time: 75, leafCount: 3, wind: null,
     leaves: [[210,110],[440,80],[690,125]], target: {x:450,y:510,r:42}, obstacles: [] },
-  { name: "Twisted Branches", moves: 20, time: 80, leafCount: 3, wind: null,
+  { name: "Twisted Branches", moves: 24, time: 80, leafCount: 3, wind: null,
     leaves: [[150,90],[450,75],[760,110]], target: {x:450,y:520,r:42},
     obstacles: [{type:"rect",x:260,y:210,w:380,h:28},{type:"circle",x:180,y:390,r:38},{type:"circle",x:720,y:390,r:38}] },
-  { name: "Strong Winds", moves: 18, time: 70, leafCount: 4, wind: ["left","right","up"],
+  { name: "Strong Winds", moves: 22, time: 70, leafCount: 4, wind: ["left","right","up"],
     leaves: [[150,100],[350,70],[560,90],[780,130]], target: {x:450,y:515,r:44},
     obstacles: [{type:"rect",x:100,y:280,w:220,h:26},{type:"rect",x:580,y:280,w:220,h:26},{type:"circle",x:450,y:360,r:42}] },
-  { name: "Narrow Passage", moves: 22, time: 85, leafCount: 4, wind: ["right","left","down","up"],
+  { name: "Narrow Passage", moves: 24, time: 85, leafCount: 4, wind: ["right","left","down","up"],
     leaves: [[90,90],[220,90],[680,90],[810,90]], target: {x:450,y:520,r:42},
     obstacles: [{type:"rect",x:320,y:180,w:260,h:26},{type:"rect",x:320,y:300,w:260,h:26},{type:"rect",x:320,y:420,w:260,h:26},{type:"circle",x:150,y:380,r:34},{type:"circle",x:750,y:380,r:34}] },
-  { name: "Bonsai Master", moves: 24, time: 90, leafCount: 5, wind: ["left","down","right","up","left"],
+  { name: "Bonsai Master", moves: 26, time: 90, leafCount: 5, wind: ["left","down","right","up","left"],
     leaves: [[100,80],[260,70],[450,75],[650,70],[810,90]], target: {x:450,y:525,r:46},
     obstacles: [{type:"rect",x:220,y:185,w:460,h:24},{type:"rect",x:330,y:300,w:240,h:24},{type:"circle",x:120,y:410,r:38},{type:"circle",x:780,y:410,r:38},{type:"circle",x:450,y:430,r:32}] }
 ];
