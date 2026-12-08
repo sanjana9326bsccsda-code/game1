@@ -293,6 +293,7 @@ canvas.addEventListener("pointerup",e=>{
   if(Math.hypot(dx,dy)<28)return;
   applyWind(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));
 });
+canvas.addEventListener("pointercancel",()=>{state.swipeStart=null});
 
 window.addEventListener("resize",()=>{if(state.screen=== "gameScreen")resizeCanvas()});
 window.addEventListener("keydown",e=>{const map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};if(map[e.key]){e.preventDefault();applyWind(map[e.key])}if(e.key.toLowerCase()==="p")togglePause()});
