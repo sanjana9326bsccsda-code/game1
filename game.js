@@ -24,7 +24,7 @@ const state = {
   screen: "menuScreen", level: 0, unlocked: loadUnlockedLevel(),
   running: false, paused: false, moves: 0, time: 0, score: 0, totalScore: 0,
   leaves: [], obstacles: [], target: null, playerWind: {x:0,y:0}, ambientWind: {x:0,y:0},
-  lastTime: 0, timerAccumulator: 0, windIndex: 0, windAccumulator: 0, loopVersion: 0, muted: localStorage.getItem("bonsaiMuted") === "true",
+  lastTime: 0, timerAccumulator: 0, windIndex: 0, windAccumulator: 0, loopVersion: 0, lastCollisionSound: 0, muted: localStorage.getItem("bonsaiMuted") === "true",
   audio: null, swipeStart: null
 };
 
@@ -119,11 +119,18 @@ function circleRectCollision(c, r) {
   return dx*dx+dy*dy < c.r*c.r;
 }
 
+function playCollisionSound() {
+  const now=performance.now();
+  if(now-state.lastCollisionSound<120)return;
+  state.lastCollisionSound=now;
+  tone(180,.04,"square",.012);
+}
+
 function collideLeaf(l) {
   for (const o of state.obstacles) {
     if (o.type === "circle") {
       const dx=l.x-o.x, dy=l.y-o.y, dist=Math.hypot(dx,dy)||1, min=l.r+o.r;
-      if (dist<min) { const nx=dx/dist,ny=dy/dist;l.x=o.x+nx*min;l.y=o.y+ny*min; const dot=l.vx*nx+l.vy*ny; l.vx-=1.7*dot*nx;l.vy-=1.7*dot*ny; tone(180,.04,"square",.012); }
+      if (dist<min) { const nx=dx/dist,ny=dy/dist;l.x=o.x+nx*min;l.y=o.y+ny*min; const dot=l.vx*nx+l.vy*ny; l.vx-=1.7*dot*nx;l.vy-=1.7*dot*ny; playCollisionSound(); }
     } else if (circleRectCollision(l,o)) {
       const left=Math.abs(l.x-(o.x-l.r)),right=Math.abs(l.x-(o.x+o.w+l.r));
       const top=Math.abs(l.y-(o.y-l.r)),bottom=Math.abs(l.y-(o.y+o.h+l.r));
