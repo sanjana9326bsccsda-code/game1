@@ -24,7 +24,7 @@ const state = {
   screen: "menuScreen", level: 0, unlocked: Math.max(1, Number(localStorage.getItem("bonsaiUnlocked") || 1)),
   running: false, paused: false, moves: 0, time: 0, score: 0, totalScore: 0,
   leaves: [], obstacles: [], target: null, playerWind: {x:0,y:0}, ambientWind: {x:0,y:0},
-  lastTime: 0, timerAccumulator: 0, windIndex: 0, windAccumulator: 0, muted: false,
+  lastTime: 0, timerAccumulator: 0, windIndex: 0, windAccumulator: 0, loopVersion: 0, muted: false,
   audio: null, swipeStart: null
 };
 
@@ -65,7 +65,8 @@ function makeLevel(levelIndex) {
   showScreen("gameScreen");
   resizeCanvas();
   state.lastTime = performance.now();
-  requestAnimationFrame(gameLoop);
+  const loopVersion = ++state.loopVersion;
+  requestAnimationFrame(now => gameLoop(now, loopVersion));
 }
 
 function resizeCanvas() {
@@ -202,10 +203,11 @@ function draw() {
   });
 }
 
-function gameLoop(now) {
-  if (state.screen !== "gameScreen") return;
+function gameLoop(now, loopVersion) {
+  if (loopVersion !== state.loopVersion || state.screen !== "gameScreen") return;
   const dt=Math.min((now-state.lastTime)/1000,.032);state.lastTime=now;
-  update(dt);draw();if(state.running)requestAnimationFrame(gameLoop);
+  update(dt);draw();
+  if(state.running&&!state.paused)requestAnimationFrame(nextNow=>gameLoop(nextNow,loopVersion));
 }
 
 function endLevel(completed) {
@@ -246,7 +248,7 @@ function togglePause() {
   if(!state.running)return;
   state.paused=!state.paused;
   document.getElementById("pauseOverlay").hidden=!state.paused;
-  if(!state.paused){state.lastTime=performance.now();requestAnimationFrame(gameLoop);}
+  if(!state.paused){state.lastTime=performance.now();requestAnimationFrame(now=>gameLoop(now,state.loopVersion));}
 }
 
 // Screen navigation
