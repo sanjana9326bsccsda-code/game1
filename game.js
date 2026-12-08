@@ -52,6 +52,11 @@ function loadUnlockedLevel() {
   return Number.isInteger(saved) ? Math.min(5, Math.max(1, saved)) : 1;
 }
 
+function readScore(key) {
+  const score = Number(localStorage.getItem(key));
+  return Number.isSafeInteger(score) && score >= 0 ? score : 0;
+}
+
 function makeLevel(levelIndex) {
   const level = LEVELS[levelIndex];
   state.level = levelIndex; state.moves = level.moves; state.time = level.time;
@@ -229,7 +234,7 @@ function endLevel(completed) {
   const bonus=state.moves*10+state.time*2;
   state.totalScore+=bonus;
   const saveKey=`bonsaiScore${state.level+1}`;
-  const old=Number(localStorage.getItem(saveKey)||0);
+  const old=readScore(saveKey);
   if(state.totalScore>old)localStorage.setItem(saveKey,state.totalScore);
   state.unlocked=Math.max(state.unlocked,state.level+2);
   localStorage.setItem("bonsaiUnlocked",String(Math.min(state.unlocked,5)));
@@ -252,7 +257,7 @@ function buildLevels() {
   LEVELS.forEach((level,i)=>{
     const unlocked=i+1<=state.unlocked;
     const button=document.createElement("button");button.type="button";button.className="level-button"+(unlocked?"":" locked");
-    button.innerHTML=`<strong>${i+1}</strong><span>${level.name}</span><small>${unlocked?(Number(localStorage.getItem(`bonsaiScore${i+1}`)||0)+" pts"):"Locked"}</small>`;
+    button.innerHTML=`<strong>${i+1}</strong><span>${level.name}</span><small>${unlocked?(readScore(`bonsaiScore${i+1}`)+" pts"):"Locked"}</small>`;
     button.disabled=!unlocked;button.addEventListener("click",()=>makeLevel(i));grid.appendChild(button);
   });
 }
@@ -283,8 +288,8 @@ document.getElementById("pauseRestartButton").addEventListener("click",()=>makeL
 document.getElementById("retryButton").addEventListener("click",()=>makeLevel(state.level));
 document.getElementById("nextLevelButton").addEventListener("click",()=>{
   if(state.level<4)makeLevel(state.level+1);else{
-    const total=[1,2,3,4,5].reduce((sum,n)=>sum+Number(localStorage.getItem(`bonsaiScore${n}`)||0),0);
-    const high=Number(localStorage.getItem("bonsaiHighScore")||0);if(total>high)localStorage.setItem("bonsaiHighScore",total);
+    const total=[1,2,3,4,5].reduce((sum,n)=>sum+readScore(`bonsaiScore${n}`),0);
+    const high=readScore("bonsaiHighScore");if(total>high)localStorage.setItem("bonsaiHighScore",total);
     document.getElementById("totalScore").textContent=total;document.getElementById("highScore").textContent=Math.max(total,high);showScreen("victoryScreen");
   }
 });
