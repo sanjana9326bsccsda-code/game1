@@ -51,6 +51,7 @@ function makeLevel(levelIndex) {
   const level = LEVELS[levelIndex];
   state.level = levelIndex; state.moves = level.moves; state.time = level.time;
   state.score = 0; state.totalScore = 0; state.running = true; state.paused = false;
+  state.timerAccumulator = 0;
   state.obstacles = level.obstacles.map(o => ({...o}));
   state.target = {...level.target}; state.windIndex = 0; state.windAccumulator = 0;
   state.ambientWind = {x:0,y:0};
