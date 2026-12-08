@@ -95,8 +95,11 @@ function applyWind(direction) {
   document.querySelector(".wind-arrow").style.transform = `rotate(${{left:180,right:0,up:-90,down:90}[direction]}deg)`;
   tone(direction === "up" ? 520 : 360, .09, "triangle", .018);
   vibrate(12);
-  setTimeout(() => { if (state.running) state.playerWind = {x:0,y:0}; }, 650);
-  if (state.moves === 0) setTimeout(checkMoveLoss, 1200);
+  const loopVersion = state.loopVersion;
+  setTimeout(() => { if (state.running && state.loopVersion === loopVersion) state.playerWind = {x:0,y:0}; }, 650);
+  if (state.moves === 0) setTimeout(() => {
+    if (state.loopVersion === loopVersion) checkMoveLoss();
+  }, 1200);
 }
 
 function circleRectCollision(c, r) {
@@ -157,7 +160,12 @@ function update(dt) {
       document.getElementById("scoreText").textContent=`${state.score}/${level.leafCount}`;
       tone(660,.16,"sine",.035); vibrate([15,30,15]);
       state.totalScore += 100 + state.moves*5 + state.time;
-      if (state.score===level.leafCount) setTimeout(() => endLevel(true),500);
+      if (state.score===level.leafCount) {
+        const loopVersion = state.loopVersion;
+        setTimeout(() => {
+          if (state.loopVersion === loopVersion) endLevel(true);
+        },500);
+      }
     }
   });
 }
