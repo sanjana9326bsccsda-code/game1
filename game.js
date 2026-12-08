@@ -304,7 +304,8 @@ document.getElementById("nextLevelButton").addEventListener("click",()=>{
 document.getElementById("victoryMenuButton").addEventListener("click",()=>showScreen("menuScreen"));
 function updateSoundButton(button) {
   button.textContent=state.muted?"♪̸":"♪";
-  button.setAttribute("aria-label",state.muted?"Unmute sound":"Mute sound");
+  button.setAttribute("aria-label","Mute sound");
+  button.setAttribute("aria-pressed",String(state.muted));
 }
 const soundButton=document.getElementById("soundButton");
 soundButton.addEventListener("click",e=>{
